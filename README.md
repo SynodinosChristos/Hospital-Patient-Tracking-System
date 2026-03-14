@@ -75,6 +75,18 @@ The goal of this system is to demonstrate how digital systems can improve:
 
 ---
 
+## Database Setup
+
+1. Open Microsoft SQL Server Management Studio
+2. Create a new database
+3. Run the SQL script located in:
+
+/database/hospital_database.sql
+
+This will automatically create all tables and insert sample data required for the application.
+
+---
+
 ## Author
 
 University Project
