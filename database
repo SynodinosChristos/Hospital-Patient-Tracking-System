@@ -1,1 +1,734 @@
 
+USE [HospitalExam_database]
+GO
+/****** Object:  Table [Ambulance].[AmbulanceCredentials]    Script Date: 14/3/2026 1:50:26 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Ambulance].[AmbulanceCredentials](
+	[CredentialID] [int] IDENTITY(1,1) NOT NULL,
+	[StaffID] [int] NOT NULL,
+	[Username] [varchar](150) NOT NULL,
+	[Password] [varchar](500) NOT NULL,
+	[CreatedAt] [datetime] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CredentialID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [Ambulance].[AmbulanceStaff]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Ambulance].[AmbulanceStaff](
+	[StaffID] [int] IDENTITY(1,1) NOT NULL,
+	[FirstName] [varchar](100) NULL,
+	[LastName] [varchar](100) NULL,
+	[Phone] [varchar](20) NULL,
+	[Email] [varchar](150) NULL,
+	[CreatedAt] [datetime] NOT NULL,
+	[LicenceNo] [varchar](50) NULL,
+	[Role] [nvarchar](50) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[StaffID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [Ambulance].[TriageReports]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Ambulance].[TriageReports](
+	[TriageID] [int] IDENTITY(1,1) NOT NULL,
+	[StaffID] [int] NULL,
+	[ReportedAt] [datetime] NOT NULL,
+	[TriageLevel] [int] NOT NULL,
+	[Notes] [nvarchar](max) NULL,
+	[AMKA] [varchar](11) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[TriageID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [Hospital].[Admissions]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Hospital].[Admissions](
+	[AdmissionID] [int] IDENTITY(1,1) NOT NULL,
+	[PatientID] [int] NOT NULL,
+	[UserID] [int] NOT NULL,
+	[Status] [nvarchar](50) NOT NULL,
+	[RequestedAt] [datetime] NOT NULL,
+	[AdmittedAt] [datetime] NULL,
+	[DischargedAt] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[AdmissionID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [Hospital].[Billing]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Hospital].[Billing](
+	[BillID] [int] IDENTITY(1,1) NOT NULL,
+	[PatientID] [int] NOT NULL,
+	[AdmissionID] [int] NULL,
+	[Amount] [decimal](18, 2) NOT NULL,
+	[Currency] [nvarchar](5) NOT NULL,
+	[IssuedAt] [datetime] NOT NULL,
+	[DueDate] [date] NOT NULL,
+	[PaidAt] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[BillID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [Hospital].[Consultations]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Hospital].[Consultations](
+	[ConsultID] [int] IDENTITY(1,1) NOT NULL,
+	[PatientID] [int] NOT NULL,
+	[AdmissionID] [int] NULL,
+	[UserID] [int] NULL,
+	[ConsultDate] [datetime] NOT NULL,
+	[Diagnosis] [nvarchar](500) NULL,
+	[TreatmentPlan] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ConsultID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [Hospital].[DailyMonitoring]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Hospital].[DailyMonitoring](
+	[MonitorID] [int] IDENTITY(1,1) NOT NULL,
+	[AdmissionID] [int] NOT NULL,
+	[UserID] [int] NOT NULL,
+	[RecordedAt] [datetime] NOT NULL,
+	[Vitals] [nvarchar](500) NULL,
+	[Medications] [nvarchar](max) NULL,
+	[NursingNotes] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MonitorID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [Hospital].[HospitalCredentials]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Hospital].[HospitalCredentials](
+	[CredentialID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NOT NULL,
+	[Username] [nvarchar](150) NOT NULL,
+	[Password] [nvarchar](500) NOT NULL,
+	[CreatedAt] [datetime] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CredentialID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [Hospital].[HospitalStaff]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Hospital].[HospitalStaff](
+	[UserID] [int] IDENTITY(1,1) NOT NULL,
+	[LicenseNo] [nvarchar](50) NULL,
+	[FirstName] [nvarchar](100) NULL,
+	[LastName] [nvarchar](100) NULL,
+	[Phone] [nvarchar](20) NULL,
+	[Email] [nvarchar](150) NULL,
+	[Department] [nvarchar](100) NULL,
+	[CreatedAt] [datetime] NOT NULL,
+	[Role] [varchar](50) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [Hospital].[LabTests]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Hospital].[LabTests](
+	[TestID] [int] IDENTITY(1,1) NOT NULL,
+	[TestName] [nvarchar](200) NOT NULL,
+	[TestType] [nvarchar](100) NULL,
+	[Notes] [nvarchar](500) NULL,
+	[CreatedAt] [datetime] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[TestID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [Hospital].[MedicalHistories]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Hospital].[MedicalHistories](
+	[HistoryID] [int] IDENTITY(1,1) NOT NULL,
+	[PatientID] [int] NOT NULL,
+	[RecordType] [nvarchar](50) NOT NULL,
+	[StartDate] [date] NOT NULL,
+	[EndDate] [date] NULL,
+	[Summary] [nvarchar](max) NULL,
+	[AdmissionID] [int] NULL,
+	[CreatedAt] [datetime] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[HistoryID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [Hospital].[PatientLabResults]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Hospital].[PatientLabResults](
+	[ResultID] [int] IDENTITY(1,1) NOT NULL,
+	[PatientID] [int] NOT NULL,
+	[AdmissionID] [int] NULL,
+	[TestID] [int] NOT NULL,
+	[TestDate] [datetime] NOT NULL,
+	[DoctorID] [int] NULL,
+	[CreatedAt] [datetime] NOT NULL,
+	[Results] [varchar](500) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ResultID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [Hospital].[Patients]    Script Date: 14/3/2026 1:50:27 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [Hospital].[Patients](
+	[PatientID] [int] IDENTITY(1,1) NOT NULL,
+	[AMKA] [varchar](11) NOT NULL,
+	[FirstName] [varchar](100) NULL,
+	[LastName] [varchar](100) NULL,
+	[Dob] [date] NULL,
+	[Gender] [nvarchar](10) NULL,
+	[Phone] [nvarchar](20) NULL,
+	[Address] [nvarchar](250) NULL,
+	[Email] [nvarchar](150) NULL,
+	[CreatedAt] [datetime] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PatientID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET IDENTITY_INSERT [Ambulance].[AmbulanceCredentials] ON 
+
+INSERT [Ambulance].[AmbulanceCredentials] ([CredentialID], [StaffID], [Username], [Password], [CreatedAt]) VALUES (1, 1, N'jcarter_amb', N'carter123', CAST(N'2025-12-11T04:06:03.817' AS DateTime))
+INSERT [Ambulance].[AmbulanceCredentials] ([CredentialID], [StaffID], [Username], [Password], [CreatedAt]) VALUES (2, 2, N'ehughes_amb', N'hughes2024', CAST(N'2025-12-11T04:06:03.817' AS DateTime))
+INSERT [Ambulance].[AmbulanceCredentials] ([CredentialID], [StaffID], [Username], [Password], [CreatedAt]) VALUES (3, 3, N'mstevens_amb', N'stevens!1', CAST(N'2025-12-11T04:06:03.817' AS DateTime))
+INSERT [Ambulance].[AmbulanceCredentials] ([CredentialID], [StaffID], [Username], [Password], [CreatedAt]) VALUES (4, 4, N'swalker_amb', N'walker99', CAST(N'2025-12-11T04:06:03.817' AS DateTime))
+INSERT [Ambulance].[AmbulanceCredentials] ([CredentialID], [StaffID], [Username], [Password], [CreatedAt]) VALUES (5, 5, N'dmorgan_amb', N'morgan55', CAST(N'2025-12-11T04:06:03.817' AS DateTime))
+INSERT [Ambulance].[AmbulanceCredentials] ([CredentialID], [StaffID], [Username], [Password], [CreatedAt]) VALUES (6, 6, N'janderson_amb', N'doctor123', CAST(N'2024-03-10T09:05:00.000' AS DateTime))
+INSERT [Ambulance].[AmbulanceCredentials] ([CredentialID], [StaffID], [Username], [Password], [CreatedAt]) VALUES (7, 7, N'obennett_amb', N'medic2024', CAST(N'2024-03-12T10:20:00.000' AS DateTime))
+INSERT [Ambulance].[AmbulanceCredentials] ([CredentialID], [StaffID], [Username], [Password], [CreatedAt]) VALUES (8, 8, N'wclark_amb', N'emergency1', CAST(N'2024-03-15T08:50:00.000' AS DateTime))
+INSERT [Ambulance].[AmbulanceCredentials] ([CredentialID], [StaffID], [Username], [Password], [CreatedAt]) VALUES (9, 9, N'edavis_amb', N'trauma99', CAST(N'2024-03-18T11:35:00.000' AS DateTime))
+INSERT [Ambulance].[AmbulanceCredentials] ([CredentialID], [StaffID], [Username], [Password], [CreatedAt]) VALUES (10, 10, N'hwilson_amb', N'ambulance5', CAST(N'2024-03-20T14:05:00.000' AS DateTime))
+SET IDENTITY_INSERT [Ambulance].[AmbulanceCredentials] OFF
+GO
+SET IDENTITY_INSERT [Ambulance].[AmbulanceStaff] ON 
+
+INSERT [Ambulance].[AmbulanceStaff] ([StaffID], [FirstName], [LastName], [Phone], [Email], [CreatedAt], [LicenceNo], [Role]) VALUES (1, N'John', N'Carter', N'2107001122', N'jcarter@hospital.gr', CAST(N'2025-12-11T03:56:52.620' AS DateTime), N'AMB-45123', N'Paramedic')
+INSERT [Ambulance].[AmbulanceStaff] ([StaffID], [FirstName], [LastName], [Phone], [Email], [CreatedAt], [LicenceNo], [Role]) VALUES (2, N'Emily', N'Hughes', N'2107003344', N'ehughes@hospital.gr', CAST(N'2025-12-11T03:56:52.620' AS DateTime), N'AMB-55987', N'Paramedic')
+INSERT [Ambulance].[AmbulanceStaff] ([StaffID], [FirstName], [LastName], [Phone], [Email], [CreatedAt], [LicenceNo], [Role]) VALUES (3, N'Michael', N'Stevens', N'2107005566', N'mstevens@hospital.gr', CAST(N'2025-12-11T03:56:52.620' AS DateTime), N'AMB-66214', N'Paramedic')
+INSERT [Ambulance].[AmbulanceStaff] ([StaffID], [FirstName], [LastName], [Phone], [Email], [CreatedAt], [LicenceNo], [Role]) VALUES (4, N'Sarah', N'Walker', N'2107007788', N'swalker@hospital.gr', CAST(N'2025-12-11T03:56:52.620' AS DateTime), N'AMB-77452', N'Paramedic')
+INSERT [Ambulance].[AmbulanceStaff] ([StaffID], [FirstName], [LastName], [Phone], [Email], [CreatedAt], [LicenceNo], [Role]) VALUES (5, N'Daniel', N'Morgan', N'2107009900', N'dmorgan@hospital.gr', CAST(N'2025-12-11T03:56:52.620' AS DateTime), N'AMB-88931', N'Paramedic')
+INSERT [Ambulance].[AmbulanceStaff] ([StaffID], [FirstName], [LastName], [Phone], [Email], [CreatedAt], [LicenceNo], [Role]) VALUES (6, N'James', N'Anderson', N'2108001111', N'janderson@hospital.gr', CAST(N'2024-03-10T09:00:00.000' AS DateTime), N'AMB-DOC-1001', N'Doctor')
+INSERT [Ambulance].[AmbulanceStaff] ([StaffID], [FirstName], [LastName], [Phone], [Email], [CreatedAt], [LicenceNo], [Role]) VALUES (7, N'Olivia', N'Bennett', N'2108002222', N'obennett@hospital.gr', CAST(N'2024-03-12T10:15:00.000' AS DateTime), N'AMB-DOC-1002', N'Doctor')
+INSERT [Ambulance].[AmbulanceStaff] ([StaffID], [FirstName], [LastName], [Phone], [Email], [CreatedAt], [LicenceNo], [Role]) VALUES (8, N'William', N'Clark', N'2108003333', N'wclark@hospital.gr', CAST(N'2024-03-15T08:45:00.000' AS DateTime), N'AMB-DOC-1003', N'Doctor')
+INSERT [Ambulance].[AmbulanceStaff] ([StaffID], [FirstName], [LastName], [Phone], [Email], [CreatedAt], [LicenceNo], [Role]) VALUES (9, N'Emma', N'Davis', N'2108004444', N'edavis@hospital.gr', CAST(N'2024-03-18T11:30:00.000' AS DateTime), N'AMB-DOC-1004', N'Doctor')
+INSERT [Ambulance].[AmbulanceStaff] ([StaffID], [FirstName], [LastName], [Phone], [Email], [CreatedAt], [LicenceNo], [Role]) VALUES (10, N'Henry', N'Wilson', N'2108005555', N'hwilson@hospital.gr', CAST(N'2024-03-20T14:00:00.000' AS DateTime), N'AMB-DOC-1005', N'Doctor')
+SET IDENTITY_INSERT [Ambulance].[AmbulanceStaff] OFF
+GO
+SET IDENTITY_INSERT [Ambulance].[TriageReports] ON 
+
+INSERT [Ambulance].[TriageReports] ([TriageID], [StaffID], [ReportedAt], [TriageLevel], [Notes], [AMKA]) VALUES (6, 1, CAST(N'2025-12-09T04:09:31.513' AS DateTime), 1, N'Severe chest pain and shortness of breath. Immediate evaluation required.', N'01018012345')
+INSERT [Ambulance].[TriageReports] ([TriageID], [StaffID], [ReportedAt], [TriageLevel], [Notes], [AMKA]) VALUES (7, 2, CAST(N'2025-12-06T04:09:31.513' AS DateTime), 5, N'Minor injury; patient stable. Basic outpatient care sufficient.', N'15039267890')
+INSERT [Ambulance].[TriageReports] ([TriageID], [StaffID], [ReportedAt], [TriageLevel], [Notes], [AMKA]) VALUES (8, 3, CAST(N'2025-12-11T04:09:31.513' AS DateTime), 3, N'Recurring headaches; moderate priority for further diagnostic imaging.', N'27067445678')
+INSERT [Ambulance].[TriageReports] ([TriageID], [StaffID], [ReportedAt], [TriageLevel], [Notes], [AMKA]) VALUES (10, 5, CAST(N'2025-12-24T00:00:00.000' AS DateTime), 5, N'Routine visit with no significant symptoms reported.', N'23059999877')
+INSERT [Ambulance].[TriageReports] ([TriageID], [StaffID], [ReportedAt], [TriageLevel], [Notes], [AMKA]) VALUES (16, 4, CAST(N'2025-12-15T10:26:19.120' AS DateTime), 5, N'no blahblah xaxa', N'09128533489')
+INSERT [Ambulance].[TriageReports] ([TriageID], [StaffID], [ReportedAt], [TriageLevel], [Notes], [AMKA]) VALUES (1025, 4, CAST(N'2025-12-28T13:11:10.080' AS DateTime), 4, N'ola kala', N'12345678900')
+INSERT [Ambulance].[TriageReports] ([TriageID], [StaffID], [ReportedAt], [TriageLevel], [Notes], [AMKA]) VALUES (1028, 4, CAST(N'2026-01-13T04:18:10.047' AS DateTime), 1, N'πεθαίνω', N'12345678991')
+INSERT [Ambulance].[TriageReports] ([TriageID], [StaffID], [ReportedAt], [TriageLevel], [Notes], [AMKA]) VALUES (1029, 4, CAST(N'2026-01-13T04:27:14.977' AS DateTime), 1, N'pali pethaino', N'12345678991')
+INSERT [Ambulance].[TriageReports] ([TriageID], [StaffID], [ReportedAt], [TriageLevel], [Notes], [AMKA]) VALUES (1033, 4, CAST(N'2026-01-19T01:38:28.010' AS DateTime), 1, N'pethaino', N'09876543217')
+INSERT [Ambulance].[TriageReports] ([TriageID], [StaffID], [ReportedAt], [TriageLevel], [Notes], [AMKA]) VALUES (1034, 4, CAST(N'2026-01-19T02:12:16.333' AS DateTime), 1, N'geia', N'1234')
+INSERT [Ambulance].[TriageReports] ([TriageID], [StaffID], [ReportedAt], [TriageLevel], [Notes], [AMKA]) VALUES (1035, 4, CAST(N'2026-02-02T01:36:24.350' AS DateTime), 1, N'mikrine to kefali tou', N'00000000000')
+SET IDENTITY_INSERT [Ambulance].[TriageReports] OFF
+GO
+SET IDENTITY_INSERT [Hospital].[Admissions] ON 
+
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (1, 1, 1, N'Admitted', CAST(N'2025-12-09T04:10:31.513' AS DateTime), CAST(N'2025-12-04T03:30:15.343' AS DateTime), NULL)
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (2, 2, 2, N'Discharged', CAST(N'2025-12-06T04:10:31.513' AS DateTime), CAST(N'2025-12-01T03:30:15.343' AS DateTime), CAST(N'2025-12-03T03:30:15.343' AS DateTime))
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (3, 3, 4, N'Discharged', CAST(N'2025-12-11T04:10:31.513' AS DateTime), CAST(N'2026-01-16T04:41:55.477' AS DateTime), CAST(N'2026-01-16T04:42:55.317' AS DateTime))
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (4, 4, 1, N'Admitted', CAST(N'2025-12-15T10:27:19.120' AS DateTime), CAST(N'2025-12-05T03:30:15.343' AS DateTime), NULL)
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (5, 5, 3, N'Discharged', CAST(N'2025-12-24T00:01:00.000' AS DateTime), CAST(N'2025-11-26T03:30:15.343' AS DateTime), CAST(N'2025-11-27T03:30:15.343' AS DateTime))
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (7, 17, 1, N'Discharged', CAST(N'2026-01-05T06:55:26.260' AS DateTime), CAST(N'2026-01-05T06:55:36.227' AS DateTime), CAST(N'2026-01-05T07:06:00.227' AS DateTime))
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (10, 5, 1, N'Discharged', CAST(N'2026-01-05T11:56:39.297' AS DateTime), CAST(N'2026-01-05T11:56:43.900' AS DateTime), CAST(N'2026-01-29T04:33:27.330' AS DateTime))
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (11, 3, 1, N'Discharged', CAST(N'2026-01-05T11:58:05.180' AS DateTime), CAST(N'2026-01-05T11:58:15.797' AS DateTime), CAST(N'2026-01-12T11:58:01.430' AS DateTime))
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (14, 20, 1, N'Discharged', CAST(N'2026-01-13T04:28:14.977' AS DateTime), CAST(N'2026-01-13T04:22:13.317' AS DateTime), CAST(N'2026-01-13T04:25:15.017' AS DateTime))
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (15, 20, 1, N'Discharged', CAST(N'2026-01-13T04:28:14.977' AS DateTime), CAST(N'2026-01-13T04:26:27.257' AS DateTime), CAST(N'2026-01-13T04:26:31.153' AS DateTime))
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (16, 20, 1, N'Discharged', CAST(N'2026-01-13T04:29:00.030' AS DateTime), CAST(N'2026-01-13T04:29:11.410' AS DateTime), CAST(N'2026-01-14T05:51:19.370' AS DateTime))
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (17, 20, 1, N'Discharged', CAST(N'2026-01-17T08:23:06.150' AS DateTime), CAST(N'2026-01-17T08:23:16.257' AS DateTime), CAST(N'2026-01-17T08:49:21.553' AS DateTime))
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (18, 21, 1, N'Admitted', CAST(N'2026-01-19T01:39:54.233' AS DateTime), CAST(N'2026-01-19T01:40:14.267' AS DateTime), NULL)
+INSERT [Hospital].[Admissions] ([AdmissionID], [PatientID], [UserID], [Status], [RequestedAt], [AdmittedAt], [DischargedAt]) VALUES (19, 22, 1, N'Discharged', CAST(N'2026-02-02T01:37:22.590' AS DateTime), CAST(N'2026-02-02T01:37:39.017' AS DateTime), CAST(N'2026-02-02T01:41:51.353' AS DateTime))
+SET IDENTITY_INSERT [Hospital].[Admissions] OFF
+GO
+SET IDENTITY_INSERT [Hospital].[Billing] ON 
+
+INSERT [Hospital].[Billing] ([BillID], [PatientID], [AdmissionID], [Amount], [Currency], [IssuedAt], [DueDate], [PaidAt]) VALUES (1, 1, 1, CAST(1200.00 AS Decimal(18, 2)), N'EUR', CAST(N'2025-12-04T04:00:42.827' AS DateTime), CAST(N'2027-01-05' AS Date), NULL)
+INSERT [Hospital].[Billing] ([BillID], [PatientID], [AdmissionID], [Amount], [Currency], [IssuedAt], [DueDate], [PaidAt]) VALUES (2, 2, 2, CAST(450.50 AS Decimal(18, 2)), N'EUR', CAST(N'2025-12-01T04:00:42.827' AS DateTime), CAST(N'2025-12-30' AS Date), CAST(N'2025-12-04T04:00:42.827' AS DateTime))
+INSERT [Hospital].[Billing] ([BillID], [PatientID], [AdmissionID], [Amount], [Currency], [IssuedAt], [DueDate], [PaidAt]) VALUES (3, 3, 3, CAST(800.00 AS Decimal(18, 2)), N'EUR', CAST(N'2025-12-06T04:00:42.827' AS DateTime), CAST(N'2027-10-13' AS Date), NULL)
+INSERT [Hospital].[Billing] ([BillID], [PatientID], [AdmissionID], [Amount], [Currency], [IssuedAt], [DueDate], [PaidAt]) VALUES (4, 4, 4, CAST(950.75 AS Decimal(18, 2)), N'EUR', CAST(N'2025-12-05T04:00:42.827' AS DateTime), CAST(N'2026-02-22' AS Date), NULL)
+INSERT [Hospital].[Billing] ([BillID], [PatientID], [AdmissionID], [Amount], [Currency], [IssuedAt], [DueDate], [PaidAt]) VALUES (5, 5, 5, CAST(300.00 AS Decimal(18, 2)), N'EUR', CAST(N'2025-11-29T04:00:42.827' AS DateTime), CAST(N'2026-01-05' AS Date), CAST(N'2025-12-01T04:00:42.827' AS DateTime))
+INSERT [Hospital].[Billing] ([BillID], [PatientID], [AdmissionID], [Amount], [Currency], [IssuedAt], [DueDate], [PaidAt]) VALUES (6, 17, NULL, CAST(1001.00 AS Decimal(18, 2)), N'EUR', CAST(N'2026-01-10T11:58:20.773' AS DateTime), CAST(N'2026-01-31' AS Date), CAST(N'2026-01-31T20:38:39.000' AS DateTime))
+INSERT [Hospital].[Billing] ([BillID], [PatientID], [AdmissionID], [Amount], [Currency], [IssuedAt], [DueDate], [PaidAt]) VALUES (8, 22, NULL, CAST(500.10 AS Decimal(18, 2)), N'EUR', CAST(N'2026-02-02T01:43:19.630' AS DateTime), CAST(N'2026-02-03' AS Date), NULL)
+SET IDENTITY_INSERT [Hospital].[Billing] OFF
+GO
+SET IDENTITY_INSERT [Hospital].[Consultations] ON 
+
+INSERT [Hospital].[Consultations] ([ConsultID], [PatientID], [AdmissionID], [UserID], [ConsultDate], [Diagnosis], [TreatmentPlan]) VALUES (1, 1, 1, 1, CAST(N'2025-12-04T03:54:43.920' AS DateTime), N'Suspected angina based on chest pain patterns.', N'Recommend ECG, cardiac enzymes test, and monitoring.')
+INSERT [Hospital].[Consultations] ([ConsultID], [PatientID], [AdmissionID], [UserID], [ConsultDate], [Diagnosis], [TreatmentPlan]) VALUES (2, 2, 2, 2, CAST(N'2025-12-01T03:54:43.920' AS DateTime), N'Minor soft tissue injury.', N'Apply cold compress, prescribe mild analgesics, and discharge instructions.')
+INSERT [Hospital].[Consultations] ([ConsultID], [PatientID], [AdmissionID], [UserID], [ConsultDate], [Diagnosis], [TreatmentPlan]) VALUES (3, 3, 3, 3, CAST(N'2025-12-06T03:54:43.920' AS DateTime), N'Recurrent headaches; possible migraine.', N'Order imaging (CT/MRI), advise hydration and headache diary.')
+INSERT [Hospital].[Consultations] ([ConsultID], [PatientID], [AdmissionID], [UserID], [ConsultDate], [Diagnosis], [TreatmentPlan]) VALUES (4, 4, 4, 1, CAST(N'2025-12-05T03:54:43.920' AS DateTime), N'Febrile illness; possible viral infection.', N'Start antipyretics, order blood tests, monitor temperature.')
+INSERT [Hospital].[Consultations] ([ConsultID], [PatientID], [AdmissionID], [UserID], [ConsultDate], [Diagnosis], [TreatmentPlan]) VALUES (5, 5, 5, 3, CAST(N'2025-11-29T03:54:43.920' AS DateTime), N'Dehydration following prolonged vomiting.', N'Administer IV fluids, check electrolytes, monitor improvement.')
+INSERT [Hospital].[Consultations] ([ConsultID], [PatientID], [AdmissionID], [UserID], [ConsultDate], [Diagnosis], [TreatmentPlan]) VALUES (6, 17, NULL, NULL, CAST(N'2026-01-10T08:12:19.280' AS DateTime), N'ANTE GEIA', N'ante geia')
+INSERT [Hospital].[Consultations] ([ConsultID], [PatientID], [AdmissionID], [UserID], [ConsultDate], [Diagnosis], [TreatmentPlan]) VALUES (8, 20, NULL, NULL, CAST(N'2026-01-29T04:21:09.930' AS DateTime), N'Patient has a broken jaw', N'Gave 2mg of aspirin')
+INSERT [Hospital].[Consultations] ([ConsultID], [PatientID], [AdmissionID], [UserID], [ConsultDate], [Diagnosis], [TreatmentPlan]) VALUES (9, 22, NULL, 2, CAST(N'2026-02-02T01:44:29.817' AS DateTime), N'nomizo den skeftetai sosta', N'50$')
+SET IDENTITY_INSERT [Hospital].[Consultations] OFF
+GO
+SET IDENTITY_INSERT [Hospital].[DailyMonitoring] ON 
+
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (1, 1, 2, CAST(N'2025-12-05T21:57:36.177' AS DateTime), N'BP: 140/90, HR: 98, Temp: 37.4°C, SpO2: 95%', N'Aspirin 100mg, Nitroglycerin 0.4mg', N'Patient reported chest discomfort but stable after medication')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (2, 2, 3, CAST(N'2025-12-05T03:57:36.177' AS DateTime), N'BP: 122/78, HR: 74, Temp: 36.8°C, SpO2: 98%', N'Ibuprofen 400mg', N'Minor swelling monitored. No complications observed.')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (3, 3, 4, CAST(N'2025-12-06T03:57:36.177' AS DateTime), N'BP: 130/85, HR: 82, Temp: 37.0°C, SpO2: 97%', N'None administered during shift', N'Patient complained of mild headache; advised rest.')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (4, 4, 1, CAST(N'2025-12-06T01:57:36.177' AS DateTime), N'BP: 148/92, HR: 101, Temp: 38.2°C, SpO2: 94%', N'Paracetamol 2g', N'Fever decreasing after medication. Continued monitoring required.')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (5, 5, 4, CAST(N'2025-12-03T03:57:36.177' AS DateTime), N'BP: 118/72, HR: 70, Temp: 36.6°C, SpO2: 99%', N'IV fluids: 500mL Normal Saline', N'Patient hydrated well and symptoms improved significantly.')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (6, 4, 3, CAST(N'2026-01-12T11:32:53.690' AS DateTime), N'Zontani', N'den thelei', N'ola kala')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (10, 14, 1, CAST(N'2026-01-13T04:25:00.683' AS DateTime), N'skata einai', N'aspirini', N'aspirini')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (11, 16, 1, CAST(N'2026-01-14T05:29:45.760' AS DateTime), N'', N'aspirini', N'')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (12, 3, 1, CAST(N'2026-01-16T04:42:38.143' AS DateTime), N'', N'More aspirin', N'')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (13, 17, 1, CAST(N'2026-01-17T08:48:10.150' AS DateTime), N'', N'aspirin', N'')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (14, 17, 1, CAST(N'2026-01-17T08:48:40.477' AS DateTime), N'dying', N'MORE aspirin', N'2 bottles of aspirin')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (15, 17, 1, CAST(N'2026-01-17T08:49:06.903' AS DateTime), N'dead', N'no more aspirin ):', N'')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (16, 18, 1, CAST(N'2026-01-19T01:40:56.513' AS DateTime), N'pethainei', N'depon', N'gia na zhsei')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (17, 10, 1, CAST(N'2026-01-29T04:27:45.860' AS DateTime), N'alive', N'Gave aspirin', N'ok')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (18, 10, 1, CAST(N'2026-01-29T04:28:14.573' AS DateTime), N'Still alive', N'Depon maximum', N'all good')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (19, 10, 1, CAST(N'2026-01-29T04:28:53.310' AS DateTime), N'dying', N'electrical shock', N'bad')
+INSERT [Hospital].[DailyMonitoring] ([MonitorID], [AdmissionID], [UserID], [RecordedAt], [Vitals], [Medications], [NursingNotes]) VALUES (20, 19, 1, CAST(N'2026-02-02T01:38:42.513' AS DateTime), N'kala einai', N'trompa', N'theloyme kainoyrgio kefali')
+SET IDENTITY_INSERT [Hospital].[DailyMonitoring] OFF
+GO
+SET IDENTITY_INSERT [Hospital].[HospitalCredentials] ON 
+
+INSERT [Hospital].[HospitalCredentials] ([CredentialID], [UserID], [Username], [Password], [CreatedAt]) VALUES (1, 1, N'akeller', N'keller123', CAST(N'2025-12-12T03:41:33.527' AS DateTime))
+INSERT [Hospital].[HospitalCredentials] ([CredentialID], [UserID], [Username], [Password], [CreatedAt]) VALUES (2, 2, N'rmanning', N'manning2024', CAST(N'2025-12-12T03:42:29.123' AS DateTime))
+INSERT [Hospital].[HospitalCredentials] ([CredentialID], [UserID], [Username], [Password], [CreatedAt]) VALUES (3, 3, N'sturner', N'turner!5', CAST(N'2025-12-12T03:42:50.913' AS DateTime))
+INSERT [Hospital].[HospitalCredentials] ([CredentialID], [UserID], [Username], [Password], [CreatedAt]) VALUES (4, 4, N'lhenderson', N'nurse77', CAST(N'2025-12-12T03:43:14.723' AS DateTime))
+INSERT [Hospital].[HospitalCredentials] ([CredentialID], [UserID], [Username], [Password], [CreatedAt]) VALUES (5, 5, N'treed', N'labtech55', CAST(N'2025-12-12T03:43:33.950' AS DateTime))
+SET IDENTITY_INSERT [Hospital].[HospitalCredentials] OFF
+GO
+SET IDENTITY_INSERT [Hospital].[HospitalStaff] ON 
+
+INSERT [Hospital].[HospitalStaff] ([UserID], [LicenseNo], [FirstName], [LastName], [Phone], [Email], [Department], [CreatedAt], [Role]) VALUES (1, N'DOC-78124', N'Anna', N'Keller', N'2106001122', N'akeller@hospital.gr', N'Cardiology', CAST(N'2025-12-12T03:30:18.263' AS DateTime), N'Doctor')
+INSERT [Hospital].[HospitalStaff] ([UserID], [LicenseNo], [FirstName], [LastName], [Phone], [Email], [Department], [CreatedAt], [Role]) VALUES (2, N'DOC-66109', N'Robert', N'Manning', N'2106003344', N'rmanning@hospital.gr', N'Neurology', CAST(N'2025-12-12T03:32:23.093' AS DateTime), N'Doctor')
+INSERT [Hospital].[HospitalStaff] ([UserID], [LicenseNo], [FirstName], [LastName], [Phone], [Email], [Department], [CreatedAt], [Role]) VALUES (3, N'DOC-55987', N'Sophia', N'Turner', N'2106005566', N'sturner@hospital.gr', N'Orthopedics', CAST(N'2025-12-12T03:33:31.083' AS DateTime), N'Doctor')
+INSERT [Hospital].[HospitalStaff] ([UserID], [LicenseNo], [FirstName], [LastName], [Phone], [Email], [Department], [CreatedAt], [Role]) VALUES (4, N'NUR-44211', N'Laura', N'Henderson', N'2106007788', N'lhenderson@hospital.gr', N'General Ward', CAST(N'2025-12-12T03:34:47.947' AS DateTime), N'Nurse')
+INSERT [Hospital].[HospitalStaff] ([UserID], [LicenseNo], [FirstName], [LastName], [Phone], [Email], [Department], [CreatedAt], [Role]) VALUES (5, N'LAB-33045', N'Thomas', N'Reed', N'2106009900', N'treed@hospital.gr', N'Laboratory', CAST(N'2025-12-12T03:35:54.193' AS DateTime), N'Lab Technician')
+SET IDENTITY_INSERT [Hospital].[HospitalStaff] OFF
+GO
+SET IDENTITY_INSERT [Hospital].[LabTests] ON 
+
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (1, N'Hematology', N'Laboratory', N'Includes CBC, platelet testing and hemoglobin indices.', CAST(N'2023-01-15T09:30:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (2, N'Analytical Biochemistry', N'Laboratory', N'Serum chemistry panels, electrolytes, liver and kidney function.', CAST(N'2023-02-10T10:00:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (3, N'Immunology & Histocompatibility', N'Laboratory', N'Antibody testing, HLA typing and crossmatching.', CAST(N'2023-03-05T11:15:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (4, N'Genetics & Molecular Biology', N'Laboratory', N'PCR, sequencing, and molecular diagnostics.', CAST(N'2023-04-12T14:45:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (5, N'Laboratory Endocrinology', N'Laboratory', N'Hormone assays and endocrine function tests.', CAST(N'2023-05-20T08:20:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (6, N'Electrophoresis', N'Laboratory', N'Protein electrophoresis and hemoglobin electrophoresis.', CAST(N'2023-06-18T13:05:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (7, N'Clinical Chemistry', N'Laboratory', N'Metabolic panels, enzymes and biomarkers.', CAST(N'2023-07-22T09:50:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (8, N'Cytology', N'Laboratory', N'Pap smears, cytologic examination of fluids and smears.', CAST(N'2023-08-30T15:10:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (9, N'Microbiology', N'Laboratory', N'Bacteriology cultures and sensitivity testing.', CAST(N'2023-09-14T12:40:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (10, N'Mycology', N'Laboratory', N'Fungal cultures and antifungal susceptibility.', CAST(N'2023-10-03T16:25:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (11, N'Hormonal Testing', N'Laboratory', N'Comprehensive hormone panels and dynamic testing.', CAST(N'2023-11-07T10:55:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (12, N'Histopathology / Pathology', N'Laboratory', N'Tissue pathology and biopsy reporting.', CAST(N'2023-12-19T11:05:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (13, N'PET/CT', N'Imaging', N'Positron emission tomography combined with CT imaging.', CAST(N'2024-01-08T09:00:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (14, N'Radiology (X-Ray)', N'Imaging', N'Conventional radiography services.', CAST(N'2024-01-25T13:30:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (15, N'CT Scan', N'Imaging', N'Computed Tomography imaging services.', CAST(N'2024-02-14T10:10:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (16, N'Bone Density Measurement (DEXA)', N'Imaging', N'Bone mineral density measurement (DEXA).', CAST(N'2024-03-03T15:00:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (17, N'Image-Guided Biopsies', N'Imaging', N'Biopsies under imaging guidance (US/CT).', CAST(N'2024-03-21T08:45:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (18, N'Magnetic Resonance Imaging (MRI)', N'Imaging', N'MRI studies including contrast protocols.', CAST(N'2024-04-11T14:20:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (19, N'Nuclear Medicine', N'Imaging', N'Radioisotope imaging and functional studies.', CAST(N'2024-04-29T11:40:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (20, N'Ultrasound', N'Imaging', N'Diagnostic ultrasound examinations.', CAST(N'2024-05-16T09:15:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (21, N'Dermatology Center', N'Specialty', N'Dermatologic diagnostics and procedures.', CAST(N'2024-06-01T10:30:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (22, N'Breast Diagnostic Laboratory', N'Specialty', N'Comprehensive breast imaging and diagnostics.', CAST(N'2024-06-18T12:00:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (23, N'Nutrition & Exercise Testing Center', N'Specialty', N'Dietary assessment and cardiopulmonary exercise testing.', CAST(N'2024-07-02T08:30:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (24, N'Neoplasm / Cancer Screening', N'Specialty', N'Screening and follow-up for suspected neoplasms.', CAST(N'2024-07-19T16:00:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (25, N'Cardiology Services', N'Specialty', N'Specialized cardiology diagnostic services.', CAST(N'2024-08-05T09:45:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (26, N'Preventive Medicine & Longevity Center', N'Specialty', N'Preventive health checks and longevity programs.', CAST(N'2024-08-22T11:10:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (27, N'Pediatric Diagnostic Center', N'Specialty', N'Child-focused diagnostic services.', CAST(N'2024-09-10T14:55:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (28, N'Neuroradiological Imaging', N'Specialty', N'Advanced imaging for neurological disorders.', CAST(N'2024-09-25T10:05:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (29, N'Orthopedics (Gait / Foot Analysis)', N'Specialty', N'Orthopedic diagnostics including gait and foot analysis.', CAST(N'2024-10-12T13:15:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (30, N'Ophthalmology Services', N'Specialty', N'Eye diagnostics and specialty testing.', CAST(N'2024-10-28T09:25:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (31, N'Prenatal Screening', N'Specialty', N'Antenatal screening and diagnostics.', CAST(N'2024-11-14T15:35:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (32, N'Preventive Check-up (Health Check)', N'Specialty', N'Comprehensive routine health check packages.', CAST(N'2024-11-30T08:05:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (33, N'Toxicology', N'Specialty', N'Toxic substances screening and analysis.', CAST(N'2024-12-12T12:45:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (34, N'Physical Medicine & Rehabilitation', N'Specialty', N'Rehabilitation diagnostics and therapies.', CAST(N'2025-01-09T10:50:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (35, N'Digital Mammography', N'Specialty', NULL, CAST(N'2025-02-01T09:00:00.000' AS DateTime))
+INSERT [Hospital].[LabTests] ([TestID], [TestName], [TestType], [Notes], [CreatedAt]) VALUES (36, N'Otolaryngology (ENT)', N'Specialty', N'ENT diagnostic services and tests.', CAST(N'2025-02-18T14:00:00.000' AS DateTime))
+SET IDENTITY_INSERT [Hospital].[LabTests] OFF
+GO
+SET IDENTITY_INSERT [Hospital].[MedicalHistories] ON 
+
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (1, 1, N'Diagnosis', CAST(N'2023-01-10' AS Date), NULL, N'Diagnosed with hypertension. Ongoing monitoring recommended.', 1, CAST(N'2025-09-24T00:00:00.000' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (2, 2, N'Surgery', CAST(N'2022-07-05' AS Date), CAST(N'2022-07-15' AS Date), N'Appendectomy performed. Patient recovered successfully.', 2, CAST(N'2024-12-05T00:00:00.000' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (3, 3, N'Allergy', CAST(N'2018-03-01' AS Date), NULL, N'Documented allergy to penicillin. Alternative antibiotics required.', NULL, CAST(N'2025-07-14T00:00:00.000' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (4, 4, N'Chronic Condition', CAST(N'2020-11-20' AS Date), NULL, N'Type 2 diabetes diagnosed. Regular glucose checks required.', 4, CAST(N'2025-12-06T03:50:00.887' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (5, 5, N'Hospital Admission Record', CAST(N'2021-09-02' AS Date), CAST(N'2021-09-05' AS Date), N'Short admission due to dehydration. Treated and discharged.', 5, CAST(N'2025-12-06T03:50:00.887' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (8, 17, N'Allergy', CAST(N'2021-02-18' AS Date), CAST(N'2026-01-05' AS Date), N'To peanuts', 7, CAST(N'2026-01-05T07:05:27.660' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (9, 17, N'Neurological', CAST(N'2024-06-12' AS Date), CAST(N'2026-01-04' AS Date), N'', NULL, CAST(N'2026-01-05T07:07:04.170' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (10, 20, N'Hospitalization Summary', CAST(N'2026-01-13' AS Date), CAST(N'2026-01-14' AS Date), N'aspirini', 16, CAST(N'2026-01-14T05:51:19.397' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (11, 3, N'Hospitalization Summary', CAST(N'2026-01-16' AS Date), CAST(N'2026-01-16' AS Date), N'More aspirin', 3, CAST(N'2026-01-16T04:42:55.317' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (12, 3, N'Hospitalization Summary', CAST(N'2026-01-16' AS Date), CAST(N'2026-01-16' AS Date), N'None administered during shift', 3, CAST(N'2026-01-16T04:42:55.317' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (13, 20, N'Hospitalization Summary', CAST(N'2026-01-17' AS Date), CAST(N'2026-01-17' AS Date), N'aspirin
+
+MORE aspirin
+
+no more aspirin ):', NULL, CAST(N'2026-01-17T08:49:21.553' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (14, 5, N'Examination', CAST(N'2024-05-22' AS Date), NULL, N'Lab Test ID: 7
+
+Results: all percentages were above the limits', NULL, CAST(N'2026-01-29T04:05:05.430' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (15, 3, N'Examination', CAST(N'2024-04-18' AS Date), NULL, N'Lab Test ID: 11
+Results: hormones at a steady level', NULL, CAST(N'2026-01-29T04:10:34.613' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (16, 20, N'Consultation', CAST(N'2026-01-29' AS Date), NULL, N'Diagnosis: Patient has a broken jaw
+Treatment Plan: Gave 2mg of aspirin', NULL, CAST(N'2026-01-29T04:21:09.933' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (17, 5, N'Hospitalization Summary', CAST(N'2026-01-05' AS Date), CAST(N'2026-01-29' AS Date), N'Gave aspirin (2026-01-29 04:27:45)
+Depon maximum (2026-01-29 04:28:14)
+electrical shock (2026-01-29 04:28:53)', 10, CAST(N'2026-01-29T04:33:27.343' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (18, 22, N'Examination', CAST(N'2026-02-02' AS Date), NULL, N'Lab Test ID: 6
+Results: epathe ilektropliksia', 19, CAST(N'2026-02-02T01:40:01.353' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (19, 22, N'Examination', CAST(N'2026-02-02' AS Date), NULL, N'Lab Test ID: 36
+Results: toy bgike apo to auti', 19, CAST(N'2026-02-02T01:41:13.990' AS DateTime))
+INSERT [Hospital].[MedicalHistories] ([HistoryID], [PatientID], [RecordType], [StartDate], [EndDate], [Summary], [AdmissionID], [CreatedAt]) VALUES (20, 22, N'Consultation', CAST(N'2026-02-02' AS Date), NULL, N'Diagnosis: nomizo den skeftetai sosta
+Treatment Plan: 50$', NULL, CAST(N'2026-02-02T01:44:29.820' AS DateTime))
+SET IDENTITY_INSERT [Hospital].[MedicalHistories] OFF
+GO
+SET IDENTITY_INSERT [Hospital].[PatientLabResults] ON 
+
+INSERT [Hospital].[PatientLabResults] ([ResultID], [PatientID], [AdmissionID], [TestID], [TestDate], [DoctorID], [CreatedAt], [Results]) VALUES (1, 1, 1, 1, CAST(N'2024-03-15T09:20:00.000' AS DateTime), 1, CAST(N'2024-03-15T10:00:00.000' AS DateTime), NULL)
+INSERT [Hospital].[PatientLabResults] ([ResultID], [PatientID], [AdmissionID], [TestID], [TestDate], [DoctorID], [CreatedAt], [Results]) VALUES (2, 2, 2, 14, CAST(N'2024-04-02T11:10:00.000' AS DateTime), 2, CAST(N'2024-04-02T11:45:00.000' AS DateTime), NULL)
+INSERT [Hospital].[PatientLabResults] ([ResultID], [PatientID], [AdmissionID], [TestID], [TestDate], [DoctorID], [CreatedAt], [Results]) VALUES (3, 3, NULL, 11, CAST(N'2024-04-18T08:50:00.000' AS DateTime), 3, CAST(N'2024-04-18T09:30:00.000' AS DateTime), N'hormones at a steady level')
+INSERT [Hospital].[PatientLabResults] ([ResultID], [PatientID], [AdmissionID], [TestID], [TestDate], [DoctorID], [CreatedAt], [Results]) VALUES (4, 4, NULL, 20, CAST(N'2024-05-05T12:30:00.000' AS DateTime), NULL, CAST(N'2024-05-05T13:00:00.000' AS DateTime), NULL)
+INSERT [Hospital].[PatientLabResults] ([ResultID], [PatientID], [AdmissionID], [TestID], [TestDate], [DoctorID], [CreatedAt], [Results]) VALUES (5, 5, NULL, 7, CAST(N'2024-05-22T10:10:00.000' AS DateTime), 2, CAST(N'2024-05-22T10:40:00.000' AS DateTime), N'all percentages were above the limits')
+INSERT [Hospital].[PatientLabResults] ([ResultID], [PatientID], [AdmissionID], [TestID], [TestDate], [DoctorID], [CreatedAt], [Results]) VALUES (7, 17, NULL, 9, CAST(N'2026-01-06T12:44:21.000' AS DateTime), NULL, CAST(N'2026-01-07T04:44:42.780' AS DateTime), NULL)
+INSERT [Hospital].[PatientLabResults] ([ResultID], [PatientID], [AdmissionID], [TestID], [TestDate], [DoctorID], [CreatedAt], [Results]) VALUES (8, 21, 18, 9, CAST(N'2026-01-19T09:41:35.177' AS DateTime), NULL, CAST(N'2026-01-19T01:42:23.773' AS DateTime), N'ponaei o kolos ths')
+INSERT [Hospital].[PatientLabResults] ([ResultID], [PatientID], [AdmissionID], [TestID], [TestDate], [DoctorID], [CreatedAt], [Results]) VALUES (9, 22, 19, 6, CAST(N'2026-02-02T09:39:06.000' AS DateTime), 2, CAST(N'2026-02-02T01:39:38.417' AS DateTime), N'epathe ilektropliksia')
+INSERT [Hospital].[PatientLabResults] ([ResultID], [PatientID], [AdmissionID], [TestID], [TestDate], [DoctorID], [CreatedAt], [Results]) VALUES (10, 22, 19, 36, CAST(N'2026-02-02T09:40:42.563' AS DateTime), 2, CAST(N'2026-02-02T01:40:54.070' AS DateTime), N'toy bgike apo to auti')
+SET IDENTITY_INSERT [Hospital].[PatientLabResults] OFF
+GO
+SET IDENTITY_INSERT [Hospital].[Patients] ON 
+
+INSERT [Hospital].[Patients] ([PatientID], [AMKA], [FirstName], [LastName], [Dob], [Gender], [Phone], [Address], [Email], [CreatedAt]) VALUES (1, N'01018012345', N'Makis', N'Nikolaou', CAST(N'1980-01-01' AS Date), N'Male', N'2106001234', N'Athens, Kifisias 120', N'makis.nik@domain.gr', CAST(N'2025-12-06T03:25:38.767' AS DateTime))
+INSERT [Hospital].[Patients] ([PatientID], [AMKA], [FirstName], [LastName], [Dob], [Gender], [Phone], [Address], [Email], [CreatedAt]) VALUES (2, N'15039267890', N'Sofia', N'Kallergi', CAST(N'1992-03-15' AS Date), N'Female', N'2106105678', N'Marousi, Irinis 45', N'sofia.kal@domain.gr', CAST(N'2025-12-06T03:25:38.767' AS DateTime))
+INSERT [Hospital].[Patients] ([PatientID], [AMKA], [FirstName], [LastName], [Dob], [Gender], [Phone], [Address], [Email], [CreatedAt]) VALUES (3, N'27067445678', N'Giorgos', N'Marinos', CAST(N'1974-06-27' AS Date), N'Male', N'2106209988', N'Piraeus, Akti Koumoundourou 8', N'g.marinos@domain.gr', CAST(N'2025-12-06T03:25:38.767' AS DateTime))
+INSERT [Hospital].[Patients] ([PatientID], [AMKA], [FirstName], [LastName], [Dob], [Gender], [Phone], [Address], [Email], [CreatedAt]) VALUES (4, N'09128533489', N'Anna', N'Papageorgiou', CAST(N'1985-12-09' AS Date), N'Female', N'2106302233', N'Glyfada, Vouliagmenis 92', N'anna.papa@domain.gr', CAST(N'2025-12-06T03:25:38.767' AS DateTime))
+INSERT [Hospital].[Patients] ([PatientID], [AMKA], [FirstName], [LastName], [Dob], [Gender], [Phone], [Address], [Email], [CreatedAt]) VALUES (5, N'23059999877', N'Eirini', N'Theodorou', CAST(N'1999-05-23' AS Date), N'Female', N'2106404455', N'Patra, Korinthou 101', N'eirini.theo@domain.gr', CAST(N'2025-12-06T03:25:38.767' AS DateTime))
+INSERT [Hospital].[Patients] ([PatientID], [AMKA], [FirstName], [LastName], [Dob], [Gender], [Phone], [Address], [Email], [CreatedAt]) VALUES (17, N'12345678900', N'makis', N'lakis', CAST(N'2026-01-05' AS Date), N'Male', N'', N'', N'', CAST(N'2026-01-05T06:55:26.260' AS DateTime))
+INSERT [Hospital].[Patients] ([PatientID], [AMKA], [FirstName], [LastName], [Dob], [Gender], [Phone], [Address], [Email], [CreatedAt]) VALUES (20, N'12345678991', N'makis', N'takis', CAST(N'2026-01-13' AS Date), N'Male', N'', N'', N'', CAST(N'2026-01-13T04:19:06.670' AS DateTime))
+INSERT [Hospital].[Patients] ([PatientID], [AMKA], [FirstName], [LastName], [Dob], [Gender], [Phone], [Address], [Email], [CreatedAt]) VALUES (21, N'09876543217', N'Ioanna', N'Gianitsa', CAST(N'1999-07-16' AS Date), N'Female', N'', N'', N'', CAST(N'2026-01-19T01:39:54.233' AS DateTime))
+INSERT [Hospital].[Patients] ([PatientID], [AMKA], [FirstName], [LastName], [Dob], [Gender], [Phone], [Address], [Email], [CreatedAt]) VALUES (22, N'00000000000', N'lakis', N'sakis', CAST(N'2026-02-02' AS Date), N'Male', N'', N'', N'', CAST(N'2026-02-02T01:37:22.590' AS DateTime))
+SET IDENTITY_INSERT [Hospital].[Patients] OFF
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UN_AmbulanceUser]    Script Date: 14/3/2026 1:50:29 μμ ******/
+ALTER TABLE [Ambulance].[AmbulanceCredentials] ADD  CONSTRAINT [UN_AmbulanceUser] UNIQUE NONCLUSTERED 
+(
+	[Username] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UQ_UserCredentials_Username]    Script Date: 14/3/2026 1:50:29 μμ ******/
+ALTER TABLE [Hospital].[HospitalCredentials] ADD  CONSTRAINT [UQ_UserCredentials_Username] UNIQUE NONCLUSTERED 
+(
+	[Username] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UQ__Users__72D7E870BA5F8C35]    Script Date: 14/3/2026 1:50:29 μμ ******/
+ALTER TABLE [Hospital].[HospitalStaff] ADD UNIQUE NONCLUSTERED 
+(
+	[LicenseNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [UQ_LabTests_TestName]    Script Date: 14/3/2026 1:50:29 μμ ******/
+ALTER TABLE [Hospital].[LabTests] ADD  CONSTRAINT [UQ_LabTests_TestName] UNIQUE NONCLUSTERED 
+(
+	[TestName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [AMKA_UQ]    Script Date: 14/3/2026 1:50:29 μμ ******/
+ALTER TABLE [Hospital].[Patients] ADD  CONSTRAINT [AMKA_UQ] UNIQUE NONCLUSTERED 
+(
+	[AMKA] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, IGNORE_DUP_KEY = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [Ambulance].[AmbulanceCredentials] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [Ambulance].[AmbulanceStaff] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [Ambulance].[TriageReports] ADD  DEFAULT (getdate()) FOR [ReportedAt]
+GO
+ALTER TABLE [Hospital].[Admissions] ADD  DEFAULT ('Pending') FOR [Status]
+GO
+ALTER TABLE [Hospital].[Admissions] ADD  DEFAULT (getdate()) FOR [RequestedAt]
+GO
+ALTER TABLE [Hospital].[Billing] ADD  DEFAULT ('EUR') FOR [Currency]
+GO
+ALTER TABLE [Hospital].[Billing] ADD  DEFAULT (getdate()) FOR [IssuedAt]
+GO
+ALTER TABLE [Hospital].[Consultations] ADD  DEFAULT (getdate()) FOR [ConsultDate]
+GO
+ALTER TABLE [Hospital].[DailyMonitoring] ADD  DEFAULT (getdate()) FOR [RecordedAt]
+GO
+ALTER TABLE [Hospital].[HospitalCredentials] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [Hospital].[HospitalStaff] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [Hospital].[LabTests] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [Hospital].[MedicalHistories] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [Hospital].[PatientLabResults] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [Hospital].[Patients] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [Ambulance].[AmbulanceCredentials]  WITH CHECK ADD  CONSTRAINT [FK_CredentialStaffID] FOREIGN KEY([StaffID])
+REFERENCES [Ambulance].[AmbulanceStaff] ([StaffID])
+GO
+ALTER TABLE [Ambulance].[AmbulanceCredentials] CHECK CONSTRAINT [FK_CredentialStaffID]
+GO
+ALTER TABLE [Ambulance].[TriageReports]  WITH CHECK ADD  CONSTRAINT [FK_StaffID] FOREIGN KEY([StaffID])
+REFERENCES [Ambulance].[AmbulanceStaff] ([StaffID])
+GO
+ALTER TABLE [Ambulance].[TriageReports] CHECK CONSTRAINT [FK_StaffID]
+GO
+ALTER TABLE [Hospital].[Admissions]  WITH CHECK ADD  CONSTRAINT [FK_Admissions_Patient] FOREIGN KEY([PatientID])
+REFERENCES [Hospital].[Patients] ([PatientID])
+GO
+ALTER TABLE [Hospital].[Admissions] CHECK CONSTRAINT [FK_Admissions_Patient]
+GO
+ALTER TABLE [Hospital].[Admissions]  WITH CHECK ADD  CONSTRAINT [FK_Admissions_User] FOREIGN KEY([UserID])
+REFERENCES [Hospital].[HospitalStaff] ([UserID])
+GO
+ALTER TABLE [Hospital].[Admissions] CHECK CONSTRAINT [FK_Admissions_User]
+GO
+ALTER TABLE [Hospital].[Billing]  WITH CHECK ADD  CONSTRAINT [FK_Billing_Admission] FOREIGN KEY([AdmissionID])
+REFERENCES [Hospital].[Admissions] ([AdmissionID])
+GO
+ALTER TABLE [Hospital].[Billing] CHECK CONSTRAINT [FK_Billing_Admission]
+GO
+ALTER TABLE [Hospital].[Billing]  WITH CHECK ADD  CONSTRAINT [FK_Billing_Patient] FOREIGN KEY([PatientID])
+REFERENCES [Hospital].[Patients] ([PatientID])
+GO
+ALTER TABLE [Hospital].[Billing] CHECK CONSTRAINT [FK_Billing_Patient]
+GO
+ALTER TABLE [Hospital].[Consultations]  WITH CHECK ADD  CONSTRAINT [FK_Consult_Admission] FOREIGN KEY([AdmissionID])
+REFERENCES [Hospital].[Admissions] ([AdmissionID])
+GO
+ALTER TABLE [Hospital].[Consultations] CHECK CONSTRAINT [FK_Consult_Admission]
+GO
+ALTER TABLE [Hospital].[Consultations]  WITH CHECK ADD  CONSTRAINT [FK_Consult_Doctor] FOREIGN KEY([UserID])
+REFERENCES [Hospital].[HospitalStaff] ([UserID])
+GO
+ALTER TABLE [Hospital].[Consultations] CHECK CONSTRAINT [FK_Consult_Doctor]
+GO
+ALTER TABLE [Hospital].[Consultations]  WITH CHECK ADD  CONSTRAINT [FK_Consult_Patient] FOREIGN KEY([PatientID])
+REFERENCES [Hospital].[Patients] ([PatientID])
+GO
+ALTER TABLE [Hospital].[Consultations] CHECK CONSTRAINT [FK_Consult_Patient]
+GO
+ALTER TABLE [Hospital].[DailyMonitoring]  WITH CHECK ADD  CONSTRAINT [FK_Monitor_Admission] FOREIGN KEY([AdmissionID])
+REFERENCES [Hospital].[Admissions] ([AdmissionID])
+GO
+ALTER TABLE [Hospital].[DailyMonitoring] CHECK CONSTRAINT [FK_Monitor_Admission]
+GO
+ALTER TABLE [Hospital].[DailyMonitoring]  WITH CHECK ADD  CONSTRAINT [FK_Monitor_User] FOREIGN KEY([UserID])
+REFERENCES [Hospital].[HospitalStaff] ([UserID])
+GO
+ALTER TABLE [Hospital].[DailyMonitoring] CHECK CONSTRAINT [FK_Monitor_User]
+GO
+ALTER TABLE [Hospital].[HospitalCredentials]  WITH CHECK ADD  CONSTRAINT [FK_CredentialsUserID] FOREIGN KEY([UserID])
+REFERENCES [Hospital].[HospitalStaff] ([UserID])
+GO
+ALTER TABLE [Hospital].[HospitalCredentials] CHECK CONSTRAINT [FK_CredentialsUserID]
+GO
+ALTER TABLE [Hospital].[MedicalHistories]  WITH CHECK ADD  CONSTRAINT [FK_History_Admission] FOREIGN KEY([AdmissionID])
+REFERENCES [Hospital].[Admissions] ([AdmissionID])
+GO
+ALTER TABLE [Hospital].[MedicalHistories] CHECK CONSTRAINT [FK_History_Admission]
+GO
+ALTER TABLE [Hospital].[MedicalHistories]  WITH CHECK ADD  CONSTRAINT [FK_History_Patient] FOREIGN KEY([PatientID])
+REFERENCES [Hospital].[Patients] ([PatientID])
+GO
+ALTER TABLE [Hospital].[MedicalHistories] CHECK CONSTRAINT [FK_History_Patient]
+GO
+ALTER TABLE [Hospital].[PatientLabResults]  WITH CHECK ADD  CONSTRAINT [FK_PLR_Admission] FOREIGN KEY([AdmissionID])
+REFERENCES [Hospital].[Admissions] ([AdmissionID])
+GO
+ALTER TABLE [Hospital].[PatientLabResults] CHECK CONSTRAINT [FK_PLR_Admission]
+GO
+ALTER TABLE [Hospital].[PatientLabResults]  WITH CHECK ADD  CONSTRAINT [FK_PLR_Doctor] FOREIGN KEY([DoctorID])
+REFERENCES [Hospital].[HospitalStaff] ([UserID])
+GO
+ALTER TABLE [Hospital].[PatientLabResults] CHECK CONSTRAINT [FK_PLR_Doctor]
+GO
+ALTER TABLE [Hospital].[PatientLabResults]  WITH CHECK ADD  CONSTRAINT [FK_PLR_Patient] FOREIGN KEY([PatientID])
+REFERENCES [Hospital].[Patients] ([PatientID])
+GO
+ALTER TABLE [Hospital].[PatientLabResults] CHECK CONSTRAINT [FK_PLR_Patient]
+GO
+ALTER TABLE [Hospital].[PatientLabResults]  WITH CHECK ADD  CONSTRAINT [FK_PLR_Test] FOREIGN KEY([TestID])
+REFERENCES [Hospital].[LabTests] ([TestID])
+GO
+ALTER TABLE [Hospital].[PatientLabResults] CHECK CONSTRAINT [FK_PLR_Test]
+GO
+ALTER TABLE [Ambulance].[TriageReports]  WITH CHECK ADD  CONSTRAINT [CK_Triage_Level] CHECK  (([TriageLevel]>=(1) AND [TriageLevel]<=(5)))
+GO
+ALTER TABLE [Ambulance].[TriageReports] CHECK CONSTRAINT [CK_Triage_Level]
+GO
+ALTER TABLE [Hospital].[Admissions]  WITH CHECK ADD  CONSTRAINT [CK_Admissions_Status] CHECK  (([Status]='Discharged' OR [Status]='Admitted' OR [Status]='Pending'))
+GO
+ALTER TABLE [Hospital].[Admissions] CHECK CONSTRAINT [CK_Admissions_Status]
+GO
+/****** Object:  StoredProcedure [Hospital].[AdmitPatient]    Script Date: 14/3/2026 1:50:29 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [Hospital].[AdmitPatient]
+    @AdmissionID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Επιτρέπεται μόνο αν είναι Pending
+    UPDATE Hospital.Admissions
+    SET 
+        Status = 'Admitted',
+        AdmittedAt = GETDATE()
+    WHERE AdmissionID = @AdmissionID
+      AND Status = 'Pending';
+END;
+GO
+/****** Object:  StoredProcedure [Hospital].[DischargePatient]    Script Date: 14/3/2026 1:50:29 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [Hospital].[DischargePatient]
+    @AdmissionID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Επιτρέπεται μόνο αν είναι Admitted
+    UPDATE Hospital.Admissions
+    SET 
+        Status = 'Discharged',
+        DischargedAt = GETDATE()
+    WHERE AdmissionID = @AdmissionID
+      AND Status = 'Admitted';
+END;
+GO
+/****** Object:  StoredProcedure [Hospital].[InsertPatientWithAdmission]    Script Date: 14/3/2026 1:50:29 μμ ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [Hospital].[InsertPatientWithAdmission]
+    @AMKA NVARCHAR(11),
+    @FirstName NVARCHAR(50),
+    @LastName NVARCHAR(50),
+    @Dob DATE,
+    @Gender NVARCHAR(10),
+    @Phone NVARCHAR(20),
+    @Address NVARCHAR(250),
+    @Email NVARCHAR(150),
+    @UserID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @PatientID INT;
+
+    -- Insert Patient
+    INSERT INTO Hospital.Patients
+    (AMKA, FirstName, LastName, Dob, Gender, Phone, Address, Email)
+    VALUES
+    (@AMKA, @FirstName, @LastName, @Dob, @Gender, @Phone, @Address, @Email);
+
+    SET @PatientID = SCOPE_IDENTITY();
+
+    -- Insert Admission
+    INSERT INTO Hospital.Admissions
+    (
+        PatientID,
+        UserID,
+        Status,
+        RequestedAt
+    )
+    VALUES
+    (
+        @PatientID,
+        @UserID,
+        'Pending',
+        GETDATE()
+    );
+
+    SELECT @PatientID AS PatientID;
+END;
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'TriageLevel: 1 = most severe, 5 = least severe' , @level0type=N'SCHEMA',@level0name=N'Ambulance', @level1type=N'TABLE',@level1name=N'TriageReports', @level2type=N'COLUMN',@level2name=N'TriageLevel'
+GO
