@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{819A38F6-7921-4C40-8BA3-9D7C383F20C3}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Hospital</RootNamespace>
+    <AssemblyName>Hospital</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Admission.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admission.Designer.cs">
+      <DependentUpon>Admission.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\Billing.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Billing\Billing.Designer.cs">
+      <DependentUpon>Billing.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Consultations\Consultations.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Consultations\Consultations.Designer.cs">
+      <DependentUpon>Consultations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Billing\InsertBilling.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Billing\InsertBilling.Designer.cs">
+      <DependentUpon>InsertBilling.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Consultations\InsertConsultations.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Consultations\InsertConsultations.Designer.cs">
+      <DependentUpon>InsertConsultations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DailyMonitor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DailyMonitor.Designer.cs">
+      <DependentUpon>DailyMonitor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InsertDailyMonitor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InsertDailyMonitor.Designer.cs">
+      <DependentUpon>InsertDailyMonitor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LabResults\InsertLabResults.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LabResults\InsertLabResults.Designer.cs">
+      <DependentUpon>InsertLabResults.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MedicalHistory\InsertMedicalHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MedicalHistory\InsertMedicalHistory.Designer.cs">
+      <DependentUpon>InsertMedicalHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LabResults\LabResults.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LabResults\LabResults.Designer.cs">
+      <DependentUpon>LabResults.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MedicalHistory\MedicalHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MedicalHistory\MedicalHistory.Designer.cs">
+      <DependentUpon>MedicalHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Patient\Patient.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Patient\Patient.Designer.cs">
+      <DependentUpon>Patient.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Patient\PatientInsert.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Patient\PatientInsert.Designer.cs">
+      <DependentUpon>PatientInsert.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Patient\PatientUpdate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Patient\PatientUpdate.Designer.cs">
+      <DependentUpon>PatientUpdate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Billing\UpdateBilling.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Billing\UpdateBilling.Designer.cs">
+      <DependentUpon>UpdateBilling.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Consultations\UpdateConsultations.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Consultations\UpdateConsultations.Designer.cs">
+      <DependentUpon>UpdateConsultations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LabResults\UpdateLabResults.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LabResults\UpdateLabResults.Designer.cs">
+      <DependentUpon>UpdateLabResults.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MedicalHistory\UpdateMedicalHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MedicalHistory\UpdateMedicalHistory.Designer.cs">
+      <DependentUpon>UpdateMedicalHistory.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Admission.resx">
+      <DependentUpon>Admission.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\Billing.resx">
+      <DependentUpon>Billing.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Consultations\Consultations.resx">
+      <DependentUpon>Consultations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Billing\InsertBilling.resx">
+      <DependentUpon>InsertBilling.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Consultations\InsertConsultations.resx">
+      <DependentUpon>InsertConsultations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DailyMonitor.resx">
+      <DependentUpon>DailyMonitor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="InsertDailyMonitor.resx">
+      <DependentUpon>InsertDailyMonitor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LabResults\InsertLabResults.resx">
+      <DependentUpon>InsertLabResults.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MedicalHistory\InsertMedicalHistory.resx">
+      <DependentUpon>InsertMedicalHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LabResults\LabResults.resx">
+      <DependentUpon>LabResults.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MedicalHistory\MedicalHistory.resx">
+      <DependentUpon>MedicalHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Patient\Patient.resx">
+      <DependentUpon>Patient.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Patient\PatientInsert.resx">
+      <DependentUpon>PatientInsert.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Patient\PatientUpdate.resx">
+      <DependentUpon>PatientUpdate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Billing\UpdateBilling.resx">
+      <DependentUpon>UpdateBilling.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Consultations\UpdateConsultations.resx">
+      <DependentUpon>UpdateConsultations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LabResults\UpdateLabResults.resx">
+      <DependentUpon>UpdateLabResults.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MedicalHistory\UpdateMedicalHistory.resx">
+      <DependentUpon>UpdateMedicalHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
